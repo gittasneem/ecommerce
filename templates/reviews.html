@@ -1,0 +1,572 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reviews - E-Commerce Store</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="header-container">
+
+            <h1 class="logo">
+                E-Commerce Store
+            </h1>
+
+
+            <nav class="main-nav">
+
+                <a href="{% url 'dashboard' %}" >
+                    Dashboard
+                </a>
+
+                <a href="{% url 'products' %}">
+                    Products
+                </a>
+
+                <a href="{% url 'orders' %}">
+                    Orders
+                </a>
+
+                <a href="{% url 'customers' %}">
+                    Customers
+                </a>
+
+                <a href="{% url 'categories' %}">
+                    Categories
+                </a>
+
+                <a href="{% url 'reviews' %}" class="active">
+                    Reviews
+                </a>
+
+                <a href="{% url 'settings' %}">
+                    Settings
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <div class="dashboard-layout">
+
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <h2>
+                    Admin Panel
+                </h2>
+
+
+                <ul>
+
+                    <li>
+                        <a href="dashboard.html">
+                            Dashboard
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="products.html">
+                            Products
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="orders.html">
+                            Orders
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="customers.html">
+                            Customers
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="categories.html">
+                            Categories
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="reviews.html"
+                            class="active"
+                        >
+                            Reviews
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="settings.html">
+                            Settings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+
+            <!-- Reviews Content -->
+
+            <div class="dashboard-content">
+
+
+                <!-- Page Header -->
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Customer Reviews
+                        </h2>
+
+                        <p>
+                            Manage and monitor customer reviews.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Review Summary -->
+
+                <section class="review-summary">
+
+
+                    <div class="review-summary-card">
+
+                        <span>
+                            Total Reviews
+                        </span>
+
+                        <strong>
+                            128
+                        </strong>
+
+                    </div>
+
+
+                    <div class="review-summary-card">
+
+                        <span>
+                            Average Rating
+                        </span>
+
+                        <strong>
+                            4.6 ★
+                        </strong>
+
+                    </div>
+
+
+                    <div class="review-summary-card">
+
+                        <span>
+                            Pending Reviews
+                        </span>
+
+                        <strong>
+                            5
+                        </strong>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- Filter Section -->
+
+                <section class="review-controls">
+
+
+                    <input
+                        type="text"
+                        placeholder="Search customer or product..."
+                        class="search-input"
+                    >
+
+
+                    <select class="category-filter">
+
+                        <option>
+                            All Ratings
+                        </option>
+
+                        <option>
+                            5 Stars
+                        </option>
+
+                        <option>
+                            4 Stars
+                        </option>
+
+                        <option>
+                            3 Stars
+                        </option>
+
+                        <option>
+                            2 Stars
+                        </option>
+
+                        <option>
+                            1 Star
+                        </option>
+
+                    </select>
+
+
+                    <select class="category-filter">
+
+                        <option>
+                            All Status
+                        </option>
+
+                        <option>
+                            Approved
+                        </option>
+
+                        <option>
+                            Pending
+                        </option>
+
+                        <option>
+                            Rejected
+                        </option>
+
+                    </select>
+
+
+                </section>
+
+
+
+                <!-- Reviews List -->
+
+                <section class="reviews-section">
+
+
+                    <!-- Review 1 -->
+
+                    <div class="review-card">
+
+                        <div class="review-header">
+
+
+                            <div>
+
+                                <h3>
+                                    Rahul Sharma
+                                </h3>
+
+                                <p>
+                                    Reviewed Wireless Headphones
+                                </p>
+
+                            </div>
+
+
+                            <span class="review-rating">
+                                ★★★★★
+                            </span>
+
+
+                        </div>
+
+
+                        <p class="review-text">
+
+                            Excellent sound quality and very comfortable to use.
+                            The battery life is also impressive.
+
+                        </p>
+
+
+                        <div class="review-footer">
+
+
+                            <span>
+                                08 August 2026
+                            </span>
+
+
+                            <div>
+
+                                <span class="product-status in-stock">
+                                    Approved
+                                </span>
+
+
+                                <button class="btn btn-small">
+                                    Delete
+                                </button>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Review 2 -->
+
+                    <div class="review-card">
+
+                        <div class="review-header">
+
+
+                            <div>
+
+                                <h3>
+                                    Priya Shah
+                                </h3>
+
+                                <p>
+                                    Reviewed Smart Watch
+                                </p>
+
+                            </div>
+
+
+                            <span class="review-rating">
+                                ★★★★☆
+                            </span>
+
+
+                        </div>
+
+
+                        <p class="review-text">
+
+                            The product is good and the design looks great.
+                            Delivery was also quick.
+
+                        </p>
+
+
+                        <div class="review-footer">
+
+
+                            <span>
+                                07 August 2026
+                            </span>
+
+
+                            <div>
+
+                                <span class="product-status low-stock">
+                                    Pending
+                                </span>
+
+
+                                <button class="btn btn-small">
+                                    Approve
+                                </button>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Review 3 -->
+
+                    <div class="review-card">
+
+                        <div class="review-header">
+
+
+                            <div>
+
+                                <h3>
+                                    Amit Patel
+                                </h3>
+
+                                <p>
+                                    Reviewed Running Shoes
+                                </p>
+
+                            </div>
+
+
+                            <span class="review-rating">
+                                ★★★★★
+                            </span>
+
+
+                        </div>
+
+
+                        <p class="review-text">
+
+                            Very comfortable shoes. The quality is excellent
+                            and they are perfect for running.
+
+                        </p>
+
+
+                        <div class="review-footer">
+
+
+                            <span>
+                                06 August 2026
+                            </span>
+
+
+                            <div>
+
+                                <span class="product-status in-stock">
+                                    Approved
+                                </span>
+
+
+                                <button class="btn btn-small">
+                                    Delete
+                                </button>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Review 4 -->
+
+                    <div class="review-card">
+
+                        <div class="review-header">
+
+
+                            <div>
+
+                                <h3>
+                                    Neha Khan
+                                </h3>
+
+                                <p>
+                                    Reviewed Backpack
+                                </p>
+
+                            </div>
+
+
+                            <span class="review-rating">
+                                ★★★☆☆
+                            </span>
+
+
+                        </div>
+
+
+                        <p class="review-text">
+
+                            The product quality is okay, but I expected more
+                            space inside the backpack.
+
+                        </p>
+
+
+                        <div class="review-footer">
+
+
+                            <span>
+                                05 August 2026
+                            </span>
+
+
+                            <div>
+
+                                <span class="product-status low-stock">
+                                    Pending
+                                </span>
+
+
+                                <button class="btn btn-small">
+                                    Approve
+                                </button>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 E-Commerce Store. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

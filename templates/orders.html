@@ -1,0 +1,461 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+    <title>Orders - E-Commerce Store</title>
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="header-container">
+
+            <h1 class="logo">
+                E-Commerce Store
+            </h1>
+
+
+            <nav class="main-nav">
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'products' %}">
+                    Products
+                </a>
+
+                <a href="{% url 'orders' %}" class="active">
+                    Orders
+                </a>
+
+                <a href="{% url 'customers' %}">
+                    Customers
+                </a>
+
+                <a href="{% url 'categories' %}">
+                    Categories
+                </a>
+
+                <a href="{% url 'reviews' %}">
+                    Reviews
+                </a>
+
+                <a href="{% url 'settings' %}">
+                    Settings
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <div class="dashboard-layout">
+
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <h2>
+                    Admin Panel
+                </h2>
+
+
+                <ul>
+
+                    <li>
+                        <a href="{% url 'dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'products' %}">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'orders' %}" class="active">
+                            Orders
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'customers' %}">
+                            Customers
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'categories' %}">
+                            Categories
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'reviews' %}">
+                            Reviews
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'settings' %}">
+                            Settings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+
+            <!-- Orders Content -->
+
+            <div class="dashboard-content">
+
+
+                <!-- Page Header -->
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Orders
+                        </h2>
+
+                        <p>
+                            Manage all customer orders from here.
+                        </p>
+                        <a
+    href="{% url 'add_order' %}"
+    class="btn"
+>
+    + Add Order
+</a>
+                    </div>
+
+                </div>
+
+
+
+                <!-- Order Search -->
+
+                <section>
+
+                    <h3>
+                        Search Orders
+                    </h3>
+
+                    <form method="GET">
+
+                        <label for="order-search">
+                            Search Order:
+                        </label>
+
+                        <input
+                            type="text"
+                            id="order-search"
+                            name="search"
+                            value="{{ search }}"
+                            placeholder="Enter order ID or customer name"
+                        >
+
+                        <button type="submit">
+                            Search
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <br>
+
+
+
+                <!-- Orders Table -->
+
+                <section>
+
+                    <h3>
+                        All Orders
+                    </h3>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Order ID
+                                    </th>
+
+                                    <th>
+                                        Customer
+                                    </th>
+
+                                    <th>
+                                        Product
+                                    </th>
+
+                                    <th>
+                                        Order Date
+                                    </th>
+
+                                    <th>
+                                        Quantity
+                                    </th>
+
+                                    <th>
+                                        Total Amount
+                                    </th>
+
+                                    <th>
+                                        Payment
+                                    </th>
+
+                                    <th>
+                                        Order Status
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+
+                                {% for order in orders %}
+
+                                <tr>
+
+                                    <!-- Order ID -->
+
+                                    <td>
+                                        #{{ order.id }}
+                                    </td>
+
+
+                                    <!-- Customer -->
+
+                                    <td>
+                                        {{ order.customer_name }}
+                                    </td>
+
+
+                                    <!-- Product -->
+
+                                    <td>
+                                        {{ order.product.name }}
+                                    </td>
+
+
+                                    <!-- Order Date -->
+
+                                    <td>
+                                        {{ order.created_at|date:"d M Y" }}
+                                    </td>
+
+
+                                    <!-- Quantity -->
+
+                                    <td>
+                                        {{ order.quantity }}
+                                    </td>
+
+
+                                    <!-- Total Amount -->
+
+                                    <td>
+                                        ₹{{ order.total_amount }}
+                                    </td>
+
+
+                                    <!-- Payment -->
+
+                                    <td>
+                                        {{ order.payment_status }}
+                                    </td>
+
+
+                                    <!-- Order Status -->
+
+                                    <td>
+                                        {{ order.order_status }}
+                                    </td>
+
+
+                                    <!-- Action -->
+
+                                    <td>
+
+                                        <a
+                                            href="#"
+                                            class="btn btn-small"
+                                        >
+                                            View
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+
+                                {% empty %}
+
+                                <tr>
+
+                                    <td
+                                        colspan="9"
+                                        style="text-align: center;"
+                                    >
+
+                                        No orders found.
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <br>
+
+
+
+                <!-- Order Summary -->
+
+                <section>
+
+                    <h3>
+                        Order Summary
+                    </h3>
+
+
+                    <ul>
+
+                        <li>
+                            Total Orders:
+                            {{ total_orders }}
+                        </li>
+
+                        <li>
+                            Pending Orders:
+                            {{ pending_orders }}
+                        </li>
+
+                        <li>
+                            Processing Orders:
+                            {{ processing_orders }}
+                        </li>
+
+                        <li>
+                            Shipped Orders:
+                            {{ shipped_orders }}
+                        </li>
+
+                        <li>
+                            Delivered Orders:
+                            {{ delivered_orders }}
+                        </li>
+
+                        <li>
+                            Cancelled Orders:
+                            {{ cancelled_orders }}
+                        </li>
+
+                    </ul>
+
+                </section>
+
+
+                <br>
+
+
+
+                <!-- Back to Dashboard -->
+
+                <section>
+
+                    <a
+                        href="{% url 'dashboard' %}"
+                        class="btn btn-secondary"
+                    >
+                        ← Back to Dashboard
+                    </a>
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 E-Commerce Store. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

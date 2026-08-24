@@ -1,0 +1,512 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Customer Details - E-Commerce Store</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="header-container">
+
+            <h1 class="logo">
+                E-Commerce Store
+            </h1>
+
+
+<nav class="main-nav">
+
+    <a href="{% url 'dashboard' %}" class="active">
+        Dashboard
+    </a>
+
+    <a href="{% url 'products' %}">
+        Products
+    </a>
+
+    <a href="{% url 'orders' %}">
+        Orders
+    </a>
+
+    <a href="{% url 'customers' %}">
+        Customers
+    </a>
+
+    <a href="{% url 'categories' %}">
+        Categories
+    </a>
+
+    <a href="{% url 'reviews' %}">
+        Reviews
+    </a>
+
+    <a href="{% url 'settings' %}">
+        Settings
+    </a>
+
+</nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <div class="dashboard-layout">
+
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <h2>
+                    Admin Panel
+                </h2>
+
+                <ul>
+
+                    <li>
+                        <a href="dashboard.html">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="orders.html">
+                            Orders
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="customers.html"
+                            class="active"
+                        >
+                            Customers
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="categories.html">
+                            Categories
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="reviews.html">
+                            Reviews
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="settings.html">
+                            Settings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+
+            <!-- Customer Details Content -->
+
+            <div class="dashboard-content">
+
+
+                <!-- Page Header -->
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Customer Details
+                        </h2>
+
+                        <p>
+                            View customer information and order history.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="customers.html"
+                        class="btn btn-secondary"
+                    >
+                        ← Back to Customers
+                    </a>
+
+                </div>
+
+
+
+                <!-- Customer Profile -->
+
+                <section class="customer-profile-card">
+
+
+                    <div class="customer-profile-header">
+
+
+                        <div class="customer-avatar">
+
+                            RS
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Rahul Sharma
+                            </h3>
+
+                            <p>
+                                Customer since August 2025
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <!-- Customer Information -->
+
+                    <div class="customer-info-grid">
+
+
+                        <div class="customer-info">
+
+                            <h4>
+                                Contact Information
+                            </h4>
+
+                            <p>
+                                <strong>Email:</strong>
+                                rahul@example.com
+                            </p>
+
+                            <p>
+                                <strong>Phone:</strong>
+                                +91 9876543210
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="customer-info">
+
+                            <h4>
+                                Address
+                            </h4>
+
+                            <p>
+                                123 MG Road
+                            </p>
+
+                            <p>
+                                Mumbai, Maharashtra - 400001
+                            </p>
+
+                            <p>
+                                India
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- Customer Statistics -->
+
+                <section class="customer-stats">
+
+
+                    <div class="customer-stat-card">
+
+                        <span>
+                            Total Orders
+                        </span>
+
+                        <strong>
+                            12
+                        </strong>
+
+                    </div>
+
+
+                    <div class="customer-stat-card">
+
+                        <span>
+                            Total Spent
+                        </span>
+
+                        <strong>
+                            ₹28,450
+                        </strong>
+
+                    </div>
+
+
+                    <div class="customer-stat-card">
+
+                        <span>
+                            Last Order
+                        </span>
+
+                        <strong>
+                            08 Aug 2026
+                        </strong>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- Order History -->
+
+                <section class="customer-orders">
+
+
+                    <h3>
+                        Order History
+                    </h3>
+
+
+                    <div class="table-container">
+
+                        <table class="orders-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Order ID
+                                    </th>
+
+                                    <th>
+                                        Product
+                                    </th>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                    <th>
+                                        Total
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+
+                                <tr>
+
+                                    <td>
+                                        #1001
+                                    </td>
+
+                                    <td>
+                                        Wireless Headphones
+                                    </td>
+
+                                    <td>
+                                        08 August 2026
+                                    </td>
+
+                                    <td>
+                                        ₹2,499
+                                    </td>
+
+                                    <td>
+
+                                        <span class="product-status in-stock">
+                                            Delivered
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            href="order-details.html"
+                                            class="btn btn-small"
+                                        >
+                                            View
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+
+
+                                <tr>
+
+                                    <td>
+                                        #0995
+                                    </td>
+
+                                    <td>
+                                        Bluetooth Speaker
+                                    </td>
+
+                                    <td>
+                                        20 July 2026
+                                    </td>
+
+                                    <td>
+                                        ₹1,799
+                                    </td>
+
+                                    <td>
+
+                                        <span class="product-status in-stock">
+                                            Delivered
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            href="order-details.html"
+                                            class="btn btn-small"
+                                        >
+                                            View
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+
+
+                                <tr>
+
+                                    <td>
+                                        #0982
+                                    </td>
+
+                                    <td>
+                                        Smart Watch
+                                    </td>
+
+                                    <td>
+                                        10 June 2026
+                                    </td>
+
+                                    <td>
+                                        ₹3,999
+                                    </td>
+
+                                    <td>
+
+                                        <span class="product-status low-stock">
+                                            Processing
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            href="order-details.html"
+                                            class="btn btn-small"
+                                        >
+                                            View
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 E-Commerce Store. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

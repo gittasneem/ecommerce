@@ -1,0 +1,382 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+    <title>Add Order - E-Commerce Store</title>
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="header-container">
+
+            <h1 class="logo">
+                E-Commerce Store
+            </h1>
+
+
+            <nav class="main-nav">
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'products' %}">
+                    Products
+                </a>
+
+                <a
+                    href="{% url 'orders' %}"
+                    class="active"
+                >
+                    Orders
+                </a>
+
+                <a href="{% url 'customers' %}">
+                    Customers
+                </a>
+
+                <a href="{% url 'categories' %}">
+                    Categories
+                </a>
+
+                <a href="{% url 'reviews' %}">
+                    Reviews
+                </a>
+
+                <a href="{% url 'settings' %}">
+                    Settings
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <div class="dashboard-layout">
+
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <h2>
+                    Admin Panel
+                </h2>
+
+                <ul>
+
+                    <li>
+                        <a href="{% url 'dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'products' %}">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="{% url 'orders' %}"
+                            class="active"
+                        >
+                            Orders
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'customers' %}">
+                            Customers
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'categories' %}">
+                            Categories
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'reviews' %}">
+                            Reviews
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'settings' %}">
+                            Settings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+
+            <!-- Add Order Content -->
+
+            <div class="dashboard-content">
+
+
+                <!-- Page Header -->
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Add Order
+                        </h2>
+
+                        <p>
+                            Create a new customer order.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'orders' %}"
+                        class="btn btn-secondary"
+                    >
+                        ← Back to Orders
+                    </a>
+
+                </div>
+
+
+
+                <!-- Add Order Form -->
+
+                <form
+                    class="product-form"
+                    method="POST"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- Customer Name -->
+
+                    <div class="form-group">
+
+                        <label for="customer-name">
+                            Customer Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer-name"
+                            name="customer_name"
+                            placeholder="Enter customer name"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Product -->
+
+                    <div class="form-group">
+
+                        <label for="product">
+                            Product
+                        </label>
+
+                        <select
+                            id="product"
+                            name="product"
+                            required
+                        >
+
+                            <option value="">
+                                Select Product
+                            </option>
+
+
+                            {% for product in products %}
+
+                            <option value="{{ product.id }}">
+
+                                {{ product.name }}
+                                - ₹{{ product.price }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- Quantity -->
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            min="1"
+                            value="1"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Payment Status -->
+
+                    <div class="form-group">
+
+                        <label for="payment-status">
+                            Payment Status
+                        </label>
+
+                        <select
+                            id="payment-status"
+                            name="payment_status"
+                            required
+                        >
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Paid">
+                                Paid
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- Order Status -->
+
+                    <div class="form-group">
+
+                        <label for="order-status">
+                            Order Status
+                        </label>
+
+                        <select
+                            id="order-status"
+                            name="order_status"
+                            required
+                        >
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Processing">
+                                Processing
+                            </option>
+
+                            <option value="Shipped">
+                                Shipped
+                            </option>
+
+                            <option value="Delivered">
+                                Delivered
+                            </option>
+
+                            <option value="Cancelled">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- Form Buttons -->
+
+                    <div class="form-actions">
+
+                        <a
+                            href="{% url 'orders' %}"
+                            class="btn btn-secondary"
+                        >
+                            Cancel
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="btn"
+                        >
+                            Add Order
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 E-Commerce Store. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

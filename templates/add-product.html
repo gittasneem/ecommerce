@@ -1,0 +1,384 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Add Product - E-Commerce Store</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="header-container">
+
+            <h1 class="logo">
+                E-Commerce Store
+            </h1>
+
+
+            <nav class="main-nav">
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'products' %}" class="active">
+                    Products
+                </a>
+
+                <a href="{% url 'orders' %}">
+                    Orders
+                </a>
+
+                <a href="{% url 'customers' %}">
+                    Customers
+                </a>
+
+                <a href="{% url 'categories' %}">
+                    Categories
+                </a>
+
+                <a href="{% url 'reviews' %}">
+                    Reviews
+                </a>
+
+                <a href="{% url 'settings' %}">
+                    Settings
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <div class="dashboard-layout">
+
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <h2>
+                    Admin Panel
+                </h2>
+
+
+                <ul>
+
+                    <li>
+                        <a href="{% url 'dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="{% url 'products' %}"
+                            class="active"
+                        >
+                            Products
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'orders' %}">
+                            Orders
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'customers' %}">
+                            Customers
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'categories' %}">
+                            Categories
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'reviews' %}">
+                            Reviews
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'settings' %}">
+                            Settings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+
+            <!-- Add Product Content -->
+
+            <div class="dashboard-content">
+
+
+                <!-- Page Header -->
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Add Product
+                        </h2>
+
+                        <p>
+                            Add a new product to your store.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'products' %}"
+                        class="btn btn-secondary"
+                    >
+                        ← Back to Products
+                    </a>
+
+                </div>
+
+
+
+                <!-- Add Product Form -->
+
+                <form
+                    class="product-form"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- Product Name -->
+
+                    <div class="form-group">
+
+                        <label for="product-name">
+                            Product Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="product-name"
+                            name="name"
+                            placeholder="Enter product name"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Product Description -->
+
+                    <div class="form-group">
+
+                        <label for="product-description">
+                            Product Description
+                        </label>
+
+                        <textarea
+                            id="product-description"
+                            name="description"
+                            placeholder="Enter product description"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+
+                    <!-- Product Price -->
+
+                    <div class="form-group">
+
+                        <label for="product-price">
+                            Price (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="product-price"
+                            name="price"
+                            placeholder="Enter product price"
+                            step="0.01"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Product Category -->
+
+                    <div class="form-group">
+
+                        <label for="product-category">
+                            Category
+                        </label>
+
+                        <select
+                            id="product-category"
+                            name="category"
+                            required
+                        >
+
+                            <option value="">
+                                Select Category
+                            </option>
+
+                            <option value="Electronics">
+                                Electronics
+                            </option>
+
+                            <option value="Fashion">
+                                Fashion
+                            </option>
+
+                            <option value="Footwear">
+                                Footwear
+                            </option>
+
+                            <option value="Accessories">
+                                Accessories
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- Product Stock -->
+
+                    <div class="form-group">
+
+                        <label for="product-stock">
+                            Stock Quantity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="product-stock"
+                            name="stock"
+                            placeholder="Enter stock quantity"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Product Image -->
+
+                    <div class="form-group">
+
+                        <label for="product-image">
+                            Product Image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="product-image"
+                            name="image"
+                            accept="image/*"
+                        >
+
+                    </div>
+
+
+
+                    <!-- Form Buttons -->
+
+                    <div class="form-actions">
+
+                        <a
+                            href="{% url 'products' %}"
+                            class="btn btn-secondary"
+                        >
+                            Cancel
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="btn"
+                        >
+                            Add Product
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 E-Commerce Store. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

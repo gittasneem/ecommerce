@@ -1,0 +1,282 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Category - E-Commerce Store</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="header-container">
+
+            <h1 class="logo">
+                E-Commerce Store
+            </h1>
+
+
+            <nav class="main-nav">
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'products' %}">
+                    Products
+                </a>
+
+                <a href="{% url 'orders' %}">
+                    Orders
+                </a>
+
+                <a href="{% url 'customers' %}">
+                    Customers
+                </a>
+
+                <a
+                    href="{% url 'categories' %}"
+                    class="active"
+                >
+                    Categories
+                </a>
+
+                <a href="{% url 'reviews' %}">
+                    Reviews
+                </a>
+
+                <a href="{% url 'settings' %}">
+                    Settings
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <div class="dashboard-layout">
+
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <h2>
+                    Admin Panel
+                </h2>
+
+
+                <ul>
+
+                    <li>
+                        <a href="{% url 'dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'products' %}">
+                            Products
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'orders' %}">
+                            Orders
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'customers' %}">
+                            Customers
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="{% url 'categories' %}"
+                            class="active"
+                        >
+                            Categories
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'reviews' %}">
+                            Reviews
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{% url 'settings' %}">
+                            Settings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+
+            <!-- Edit Category Content -->
+
+            <div class="dashboard-content">
+
+
+                <!-- Page Header -->
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Edit Category
+                        </h2>
+
+                        <p>
+                            Update category information.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'categories' %}"
+                        class="btn btn-secondary"
+                    >
+                        ← Back to Categories
+                    </a>
+
+                </div>
+
+
+
+                <!-- Edit Category Form -->
+
+                <form
+                    class="product-form"
+                    method="POST"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- Category Name -->
+
+                    <div class="form-group">
+
+                        <label for="category-name">
+                            Category Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="category-name"
+                            name="name"
+                            value="{{ category.name }}"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Category Description -->
+
+                    <div class="form-group">
+
+                        <label for="category-description">
+                            Category Description
+                        </label>
+
+                        <textarea
+                            id="category-description"
+                            name="description"
+                        >{{ category.description }}</textarea>
+
+                    </div>
+
+
+
+                    <!-- Form Buttons -->
+
+                    <div class="form-actions">
+
+                        <a
+                            href="{% url 'categories' %}"
+                            class="btn btn-secondary"
+                        >
+                            Cancel
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="btn"
+                        >
+                            Update Category
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 E-Commerce Store. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
